@@ -29,6 +29,14 @@ in
       boot.initrd.systemd.tpm2.enable = false;
       systemd.tpm2.enable = false;
 
+      # The kernel says "macb 1f00100000.ethernet: invalid hw address, using random": the Pi's own address does not get through U-Boot, so every boot
+      # made up a new one. Pinned here (a locally administered address, 02:70:72:69:6e:74 is "prin"+"t" in ASCII); reserve it in the UDM.
+      # Matched by driver, because the kernel calls the port eth0 when this runs and only renames it to end0 afterwards
+      systemd.network.links."10-print-ethernet" = {
+        matchConfig.Driver = "macb";
+        linkConfig.MACAddress = "02:70:72:69:6e:74";
+      };
+
       # The microSD card: logs live in RAM (read them with journalctl while it runs), /tmp is in RAM, and there is compressed swap in RAM
       services.journald.settings.Journal = {
         Storage = "volatile";

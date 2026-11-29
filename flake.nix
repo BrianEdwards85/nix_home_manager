@@ -28,7 +28,7 @@
       inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
-    # The Raspberry Pi 5 board support (modules/hosts/print.nix).
+    # The Raspberry Pi board support (modules/hosts/print.nix, a Pi 5, and modules/hosts/dmz.nix, a Pi 4B).
     nixos-hardware = {
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
