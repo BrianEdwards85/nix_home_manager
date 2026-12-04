@@ -16,6 +16,8 @@
         docker-compose
         docker-client
         claude-code
+        beads
+        forgejo-cli
       ];
     };
 }

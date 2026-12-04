@@ -67,8 +67,8 @@ in
     imports = with hm; [
       common
       dev
+      ldev
       gpg
-      indeed-fish # carried over from the old hostname == "bedwards" check
     ];
     home.username = "bedwards";
   };
